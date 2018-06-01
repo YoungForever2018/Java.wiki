@@ -5,7 +5,17 @@ Java数组用来存储固定数量的相同类型元素。是重要的数据结�
     String[] array = new String[]{"hello","hi"};
 
 ### 复制数组
-    String[] arrayCopy = array.clone();`
+    String[] arrayCopy = array.clone();
+
+### 反转数组
+```Java
+public static void reverse(int[] array){
+	int[] result = new int[array.length];
+	for (int i = 0 , j = array.length -1 ; i < array.length; i++,j--) {
+		result[i] = array[j];
+	}
+}
+```
 
 ### 遍历数组
 #### 1.for循环
@@ -43,16 +53,63 @@ int index = Arrays.binarySearch(array,2); //排序后结果为1 ，如未排序�
 
 ### Arrays.equals(array1,array2)
 两个数组的元素一样且顺序相同则相等
+>int[ ] 数组为例  {1,6,3,2}
 ```Java
 int[] array1 = new int[]{1,6,3,2};
 int[] array2 = new int[]{1,6,3,2};
 boolean flag = Arrays.equals(array1, array2);//true
 ```
 
+### Arrays.fill(array, val)
+为数组的每个元素分配指定的值
+>int[ ] 数组为例 
+```Java
+int[] array = new int[2];
+Arrays.fill(array, 5);
+System.out.println(array[0]+":"+array[1]); //5 5
+```
 
-
-
-
+### Arrays.copyOf(array , newLength)
+截断或者扩充数组, 扩充的元素用0填充。
+>int[ ] 数组为例  {1,6,3,2}
+```Java
+int[] array = new int[]{1,6,3,2};
+int[] arrayCopy = Arrays.copyOf(array, 6);
+for (int i : arrayCopy) {
+	System.out.print(i); // 1 6 3 2 0 0
+}
+```
+### Arrays.copyOfRange(array , from, to)
+复制指定范围的元素到一个新的数组
+>int[ ] 数组为例  {1,6,3,2}
+```Java
+int[] array = new int[]{1,6,3,2};
+int[] arrayCopy = Arrays.copyOfRange(array, 1, 3);
+for (int i : arrayCopy) {
+	System.out.print(i);
+}
+```
+### Arrays.toString(array)
+以字符串的方式表示数组
+>int[ ] 数组为例  {1,6,3,2}
+```Java
+int[] array = new int[]{1,6,3,2};
+String string = Arrays.toString(array);
+System.out.println(string); //[1,6,3,2]
+```
+### Arrays.asList(array)
+返回一个包含指定数组的List ，需要ArrayList包装后才可使用List类的方法
+>int[ ] 数组为例  {1,6,3,2}
+```Java
+List<int[]> list = new ArrayList<int[]>(Arrays.asList(array1));
+list.add(new int[]{1,2});
+for (int[] is : list) {
+	for(int i : is){
+		System.out.print(i);
+	}
+	System.out.println();
+}
+```
 
 
 
