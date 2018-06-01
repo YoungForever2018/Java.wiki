@@ -101,7 +101,8 @@ System.out.println(string); //[1,6,3,2]
 返回一个包含指定数组的List ，需要ArrayList包装后才可使用List类的方法
 >int[ ] 数组为例  {1,6,3,2}
 ```Java
-List<int[]> list = new ArrayList<int[]>(Arrays.asList(array1));
+int[] array = new int[]{1,6,3,2};
+List<int[]> list = new ArrayList<int[]>(Arrays.asList(array));
 list.add(new int[]{1,2});
 for (int[] is : list) {
 	for(int i : is){
