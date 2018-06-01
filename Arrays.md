@@ -33,6 +33,7 @@ for (String str : array) {
 ***
 # Arrays类
 Arrays类包含了很多操作数组的静态方法，和一个允许将数组作为List来查看的静态工厂。
+以下为简单示例，可查看JDK源码了解实现细节
 ### Arrays.sort(array)
 >int[ ] 数组为例  {1,6,3,2} 排序后为 {1,2,3,6} 
 ```Java
