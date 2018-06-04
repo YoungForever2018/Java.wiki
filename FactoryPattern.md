@@ -6,8 +6,67 @@
 2.缺点：增加类之间的依赖度和系统复杂度。
 
 ### 两种方式 
->工厂方法
+>工厂方法 
+结构图
 
+
+```Java
+/**Step1 Create Interface*/
+public interface Animal {
+    void walk();
+}
+
+/**Step2 Create Class implements Interface*/
+public class Person implements Animal {
+    @Override
+    public void walk() {
+        System.out.println("people walk");
+    }
+}
+
+public class Dog implements Animal {
+    @Override
+    public void walk() {
+	System.out.println("Dog walk");
+    }
+}
+
+public class Cat implements Animal {
+    @Override
+    public void walk() {
+	System.out.println("Cat walk");
+    }
+}
+
+/**Step3 Create Factory ,Use to Create Object with the specified className*/
+public class AnimalFactory {
+    public Animal getInstance(String className){
+	if(className==null){
+		return null;
+	}
+	
+	if(className.equalsIgnoreCase("Person")){
+		return new Person();
+	}else if (className.equalsIgnoreCase("Dog")){
+		return new Dog();
+	}else if (className.equalsIgnoreCase("Cat")){
+		 return new Cat();
+	}
+	return null;
+    }
+}
+
+/**Test*/
+public class TestAnimalFactory {
+    public static void main(String[] args) {
+	walk("Dog");
+    }	
+    public static void walk(String className) {
+	Animal animal = new AnimalFactory().getInstance(className);
+	animal.walk();
+    }
+}
+```
 
 
 >抽象工厂
