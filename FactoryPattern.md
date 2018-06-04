@@ -44,7 +44,7 @@ public class Cat implements Animal {
 
 /**Step3 Create Factory ,Use to Create Object with the specified className*/
 public class AnimalFactory {
-    public Animal getInstance(String className){
+    public static Animal getInstance(String className){
 	if(className==null){
 		return null;
 	}
