@@ -66,7 +66,7 @@ public class TestAnimalFactory {
 	walk("Dog");
     }	
     public static void walk(String className) {
-	Animal animal = new AnimalFactory().getInstance(className);
+	Animal animal = AnimalFactory.getInstance(className);
 	animal.walk();
     }
 }
