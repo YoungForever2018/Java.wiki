@@ -1,9 +1,4 @@
-# 分解URL:URL由5部分组成：
-
-## 模式，也成为协议
-
-### 授权机构
-
-## 路径
-
-## 片段标识符，也称为段或ref
+#URL
+## 分解URL:
+### URL由5部分组成： 模式(协议)、授权机构、路径、查询字符串、片段标识符(段或ref) 。
+例如，在URL http://www.ibiblio.org/javafaq/books/jnp/index.html?isbn=156592206#toc中，模式是http，授权机构是www.ibiblio.org,路径是/javafaq/books/jsn/index.html,查询字符串是isbn=156592206,ref是toc。
